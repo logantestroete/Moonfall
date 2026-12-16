@@ -26,7 +26,6 @@ function getEnemyName() {
 }
 
 function getNextEnemy() {
-  characters.pop();
   if (round % 5 === 0) {
     enemy = new ShadowKing(3.5,-2,0);
   } else {
@@ -35,11 +34,12 @@ function getNextEnemy() {
     if (Math.random() < eliteChance) {
       enemy = new EliteEnemy(3.5,-2,0);
     } else {
-      enemy = new MinorEnemy(3.5,-2,0);
+      enemy = new MinorEnemy(3.5,-2.35,0);
     }
   }
 
-  characters.push();
+  enemy.init();
+  characters.push(enemy);
 }
 
 const enemyNames = [

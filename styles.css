@@ -88,6 +88,7 @@
     color: #9f8ed3;
     background-color: #cbc8d4;
     font-size: 2rem;
+    cursor: pointer;
 }
 
 .prog-bar {
@@ -100,6 +101,89 @@
 #ultimate-bar {
     height: 100%;
     background-color: #68569e;
-    width: 10%;
+    width: 0%;
     border-radius: 0.62rem;
+}
+
+#upgrade-cards {
+    display: none;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+}
+
+.upgrade-card {
+    width: 220px;
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px;
+
+    background-color: #1c1b2b;
+    color: white;
+
+    border: 2px solid;
+    border-radius: 12px;
+
+    font-family: inherit;
+    cursor: pointer;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#upgrade-cards {
+    display: flex;
+    width: 75%;
+    justify-content: center;
+    margin-top: 4rem;
+}
+
+.upgrade-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 20px currentColor;
+}
+
+.upgrade-card h2 {
+    font-size: 22px;
+    text-align: center;
+}
+
+.upgrade-card p {
+    font-size: 16px;
+    color: #dddddd;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.card-rarity {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.card-select {
+    padding: 10px 15px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+}
+
+.upgrade-card.common {
+    color: #b0b0c0;
+    border-color: #b0b0c0;
+}
+
+.upgrade-card.rare {
+    color: #6495ed;
+    border-color: #6495ed;
+}
+
+.upgrade-card.legendary {
+    color: #ffd700;
+    border-color: #ffd700;
 }

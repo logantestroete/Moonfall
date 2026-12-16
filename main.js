@@ -142,10 +142,11 @@ function bindIndexBuffer(data) {
 
 function startMeUp() {
   init()  
-  selene = new Selene(-3.5, -2, 0)  
-  characters.push(selene)
-  
-  characters.push(new MinorEnemy(3.5,-2.35,0));
+  selene = new Selene(-3.5, -2, 0);  
+  enemy = new MinorEnemy(3.5,-2.35,0);
+
+  characters.push(selene);
+  characters.push(enemy);
 
   for (const character of characters) {
       character.init();
