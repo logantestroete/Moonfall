@@ -3,7 +3,8 @@ const moonbeamBtn = document.getElementById('moonbeam');
 const starFallBtn = document.getElementById('star-fall');
 const lunarBlessingBtn = document.getElementById('lunar-blessing');
 const tidesCurseBtn = document.getElementById('tides-curse');
-const luanrRevengeBtn = document.getElementById('lunar-revenge');
+const lunarRevengeBtn = document.getElementById('lunar-revenge');
+const ultimatProgressBar = document.getElementById('ultimate-bar');
 
 
 moonbeamBtn.addEventListener("click", (event) => {
@@ -46,6 +47,8 @@ function moonbeam() {
 
     enemy.health = Math.max(0, enemy.health - damage);
 
+    updateUltimateBar(15);
+
     console.log(`Moonbeam dealt ${damage} damage!`);
 
     endTurn();
@@ -61,6 +64,8 @@ function starFall() {
     );
 
     enemy.health = Math.max(0, enemy.health - damage);
+
+    updateUltimateBar(25);
 
     console.log(`Star Fall dealt ${damage} damage!`);
 
@@ -79,6 +84,8 @@ function lunarBlessing() {
         selene.health + healing
     );
 
+    updateUltimateBar(5);
+
     console.log(
         `Lunar Blessing restored ${selene.health - previousHealth} health!`
     );
@@ -93,6 +100,8 @@ function tidesCurse() {
 
     enemy.defense = Math.max(0, enemy.defense - 5);
 
+    updateUltimateBar(5);
+
     console.log(
         `Tides Curse reduced enemy defense by ${
             previousDefense - enemy.defense
@@ -103,7 +112,7 @@ function tidesCurse() {
 }
 
 function lunarRevenge() {
-    if (!canAttack) return;
+    if (!canAttack || selene.ultProgress < 100) return;
 
     const missingHealth = selene.maxHealth - selene.health;
 
@@ -114,25 +123,88 @@ function lunarRevenge() {
 
     enemy.health = Math.max(0, enemy.health - damage);
 
+    updateUltimateBar(0, true);
+
     console.log(`Lunar Revenge dealt ${damage} damage!`);
 
     endTurn();
 }
 
 function endTurn() {
-    if (enemy.health > 0) {
-        canAttack = false;
-        enemy.fight();
+    canAttack = false;
+
+    updateStats();
+
+    if (enemy.health <= 0) {
+        characters.pop();
+
+        showPlayerCards();
+
+        
         return;
     }
 
-    // enemy was defeated
-    score += enemy.score;
-    round++;
-    
-    getNextEnemy();
+    enemy.fight();
+    updateStats();
+
+    if (selene.health <= 0) {
+        console.log("Game Over!");
+        resetGame();
+        return;
+    }
+
+    canAttack = true;
+
+    render();
+}
+
+function updateUltimateBar(progress, reset = false) {
+    if (reset) {
+        selene.ultProgress = 0;
+    } else {
+        selene.ultProgress = Math.min(
+            100,
+            selene.ultProgress + progress
+        );
+    }
+
+    ultimatProgressBar.style.width = `${selene.ultProgress}%`;
+
+    lunarRevengeBtn.disabled = selene.ultProgress < 100;
+}
+
+function updateStats() {
+    selene.healthSpan.textContent = selene.health;
+    selene.powerSpan.textContent = selene.power;
+    selene.defenseSpan.textContent = selene.defense;
+
+    enemy.healthSpan.textContent = enemy.health;
+    enemy.powerSpan.textContent = enemy.power;
+    enemy.defenseSpan.textContent = enemy.defense;
+
+    roundSpan.textContent = round;
+    scoreSpan.textContent = score;
+}
+
+function resetGame() {
+    addScoreToScoreboard(score, round);
+    characters.pop();
+    characters.pop();
+
+    selene = new Selene(-3.5, -2, 0);  
+    enemy = new MinorEnemy(3.5,-2.35,0);
+
+    round = 1;
+    score = 0;
+
+    characters.push(selene, enemy);
 }
 
 function calculateDamage(power, defense, multiplier = 1) {
     return Math.max(1, Math.round(power * multiplier - defense));
 }
+
+function addScoreToScoreboard(score, round) {
+
+}
+

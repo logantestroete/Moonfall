@@ -7,10 +7,10 @@ class MinorEnemy extends GameObject {
 
         this.name = getEnemyName();
 
-        this.health = 150;
-        this.power = 25;
-        this.defense = 5;
-        this.score = 50;
+        this.health = 150 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.power = 25 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.defense = 5 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.score = 50 + Math.ceil(Math.min(50, 0.05 * round - 1));
 
         this.healthSpan = document.getElementById("enemy-health");
         this.powerSpan = document.getElementById("enemy-power");
@@ -22,7 +22,12 @@ class MinorEnemy extends GameObject {
         this.powerSpan.textContent = this.power;
         this.defenseSpan.textContent = this.defense;
 
-        this.color = [0.6, 0.1, 0.1];
+        this.color = [Math.random(), Math.random(), Math.random()];
         this.scale = [0.75, 0.5, 1];
+    }
+
+    fight() {
+        const damage = calculateDamage(this.power, selene.defense);
+        selene.health = Math.max(0, selene.health - damage);
     }
 }

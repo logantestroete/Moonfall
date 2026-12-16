@@ -7,10 +7,10 @@ class EliteEnemy extends GameObject {
 
         this.name = getEnemyName();
 
-        this.health = 300;
-        this.power = 35;
-        this.defense = 15;
-        this.score = 100;
+        this.health = 300 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.power = 35 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.defense = 15 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.score = 100 + Math.ceil(Math.min(50, 0.05 * round - 1));
 
         this.healthSpan = document.getElementById("enemy-health");
         this.powerSpan = document.getElementById("enemy-power");
@@ -22,7 +22,12 @@ class EliteEnemy extends GameObject {
         this.powerSpan.textContent = this.power;
         this.defenseSpan.textContent = this.defense;
 
-        this.color = [0.6, 0.1, 0.1];
-        this.scale = [0.75, 1.5, 1];
+        this.color = [Math.random(), Math.random(), Math.random()];
+        this.scale = [0.75, 1.75, 1];
+    }
+
+    fight() {
+        const damage = calculateDamage(this.power, selene.defense);
+        selene.health = Math.max(0, selene.health - damage);
     }
 }

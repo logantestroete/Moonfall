@@ -11,6 +11,7 @@ class Selene extends GameObject {
         this.health = this.maxHealth;
         this.power = 35;
         this.defense = 15;
+        this.ultProgress = 0;
 
         this.healthSpan = document.getElementById("selene-health");
         this.powerSpan = document.getElementById("selene-power");

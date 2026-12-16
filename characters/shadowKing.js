@@ -7,10 +7,10 @@ class ShadowKing extends GameObject {
 
         this.name = "Shadow King";
 
-        this.health = 700;
-        this.power = 40;
-        this.defense = 25;
-        this.score = 200;
+        this.health = 700 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.power = 40 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.defense = 25 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.score = 200 + Math.ceil(Math.min(50, 0.05 * round - 1));
 
         this.healthSpan = document.getElementById("enemy-health");
         this.powerSpan = document.getElementById("enemy-power");
@@ -22,7 +22,12 @@ class ShadowKing extends GameObject {
         this.powerSpan.textContent = this.power;
         this.defenseSpan.textContent = this.defense;
 
-        this.color = [0.6, 0.1, 0.1];
-        this.scale = [0.75, 2, 1];
+        this.color = [0.1, 0.1, 0.1];
+        this.scale = [1.0, 3.0, 1.0];
+    }
+
+    fight() {
+        const damage = calculateDamage(this.power, selene.defense);
+        selene.health = Math.max(0, selene.health - damage);
     }
 }
