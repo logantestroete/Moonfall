@@ -21,6 +21,45 @@ function createShader(type, source) {
   return shader;
 }
 
+async function createTextureFromImage(gl, url) {
+
+    const image = new Image();
+    image.src = url;
+
+    await image.decode();
+
+    const texture = gl.createTexture();
+
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+
+    gl.texParameteri(
+        gl.TEXTURE_2D,
+        gl.TEXTURE_WRAP_S,
+        gl.REPEAT
+    );
+
+    gl.texParameteri(
+        gl.TEXTURE_2D,
+        gl.TEXTURE_WRAP_T,
+        gl.REPEAT
+    );
+
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+    gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        image
+    );
+
+    gl.generateMipmap(gl.TEXTURE_2D);
+
+    return texture;
+}
+
 function getEnemyName() {
   return enemyNames[Math.floor(Math.random() * enemyNames.length)];
 }
