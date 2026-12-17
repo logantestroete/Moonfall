@@ -37,13 +37,15 @@ lunarRevengeBtn.addEventListener("click", (event) => {
     lunarRevenge();
 });
 
-function moonbeam() {
+async function moonbeam() {
     if (!canAttack) return;
 
     const damage = calculateDamage(
         selene.power,
         enemy.defense
     );
+
+    await moonbeamAnimation(selene, enemy);
 
     enemy.health = Math.max(0, enemy.health - damage);
 
@@ -54,7 +56,7 @@ function moonbeam() {
     endTurn();
 }
 
-function starFall() {
+async function starFall() {
     if (!canAttack) return;
 
     const damage = calculateDamage(
@@ -62,6 +64,8 @@ function starFall() {
         enemy.defense,
         1.75
     );
+
+    await starFallAnimation(enemy);
 
     enemy.health = Math.max(0, enemy.health - damage);
 
@@ -72,12 +76,14 @@ function starFall() {
     endTurn();
 }
 
-function lunarBlessing() {
+async function lunarBlessing() {
     if (!canAttack) return;
 
     const healing = Math.round(selene.maxHealth * 0.25);
 
     const previousHealth = selene.health;
+
+    await lunarBlessingAnimation(selene);
 
     selene.health = Math.min(
         selene.maxHealth,
@@ -93,12 +99,14 @@ function lunarBlessing() {
     endTurn();
 }
 
-function tidesCurse() {
+async function tidesCurse() {
     if (!canAttack) return;
 
     const previousDefense = enemy.defense;
 
     enemy.defense = Math.max(0, enemy.defense - 5);
+
+    await tidesCurseAnimation(enemy);
 
     updateUltimateBar(5);
 
@@ -111,7 +119,7 @@ function tidesCurse() {
     endTurn();
 }
 
-function lunarRevenge() {
+async function lunarRevenge() {
     if (!canAttack || selene.ultProgress < 100) return;
 
     const missingHealth = selene.maxHealth - selene.health;
@@ -120,6 +128,8 @@ function lunarRevenge() {
         selene.power * 2.5 + missingHealth * 0.5,
         enemy.defense
     );
+
+    await lunarRevengeAnimation(selene, enemy);
 
     enemy.health = Math.max(0, enemy.health - damage);
 

@@ -38,6 +38,7 @@ scoreSpan.textContent = score;
 let canAttack = true;
 
 const characters = [];
+const effects = [];
 
 
 // Like its name suggests, this updates the model-view-projection matrix
@@ -116,6 +117,10 @@ function render() {
       character.draw();
   }
 
+  for (const effect of effects) {
+    effect.draw();
+  }
+
   floor.draw();
   wall.draw();
 }
@@ -140,7 +145,7 @@ function bindIndexBuffer(data) {
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(data), gl.STATIC_DRAW);
 }
 
-function startMeUp() {
+async function startMeUp() {
   init()  
   selene = new Selene(-3.5, -2, 0);  
   enemy = new MinorEnemy(3.5,-2.35,0);
@@ -160,6 +165,21 @@ function startMeUp() {
 
   floor.scale = [30, 0.1, 10];
   floor.color = [0.3, 0.3, 0.35];
+
+  // initialize floor and wall textures
+  floor.textureRepeat = [15, 5];
+
+  floor.texture = await createTextureFromImage(
+    gl,
+    "textures/floorTexture.jpg"
+  );
+
+  wall.textureRepeat = [5, 20];
+
+  wall.texture = await createTextureFromImage(
+    gl,
+    "textures/wallTexture.jpg"
+  );
 
   wall.init();
   floor.init();
