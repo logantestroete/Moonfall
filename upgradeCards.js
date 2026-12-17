@@ -200,6 +200,7 @@ function selectUpgrade(card) {
 
     // Advance to the next round
     round++;
+    score += enemy.score;
 
     // Generate the next enemy
     getNextEnemy();
