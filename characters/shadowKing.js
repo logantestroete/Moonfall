@@ -7,10 +7,10 @@ class ShadowKing extends GameObject {
 
         this.name = "Shadow King";
 
-        this.health = 700 + Math.ceil(Math.min(50, 0.05 * round - 1));
-        this.power = 40 + Math.ceil(Math.min(50, 0.05 * round - 1));
-        this.defense = 25 + Math.ceil(Math.min(50, 0.05 * round - 1));
-        this.score = 200 + Math.ceil(Math.min(50, 0.05 * round - 1));
+        this.health = 700 + Math.ceil(Math.min(5000, 0.05 * round - 1));
+        this.power = 40 + Math.ceil(Math.min(100, 0.05 * round - 1));
+        this.defense = 25 + Math.ceil(Math.min(100, 0.05 * round - 1));
+        this.score = 200 + Math.ceil(Math.min(100, 0.05 * round - 1));
 
         this.healthSpan = document.getElementById("enemy-health");
         this.powerSpan = document.getElementById("enemy-power");
@@ -26,8 +26,11 @@ class ShadowKing extends GameObject {
         this.scale = [1.0, 3.0, 1.0];
     }
 
-    fight() {
+    async fight() {
         const damage = calculateDamage(this.power, selene.defense);
+
+        await moonbeamAnimation(enemy, selene);
+
         selene.health = Math.max(0, selene.health - damage);
     }
 }

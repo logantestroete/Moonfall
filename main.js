@@ -38,6 +38,7 @@ scoreSpan.textContent = score;
 let canAttack = true;
 
 const characters = [];
+const effects = [];
 
 
 // Like its name suggests, this updates the model-view-projection matrix
@@ -114,6 +115,10 @@ function render() {
   ); 
   for (const character of characters) {
       character.draw();
+  }
+
+  for (const effect of effects) {
+    effect.draw();
   }
 
   floor.draw();
